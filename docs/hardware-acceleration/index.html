@@ -836,10 +836,10 @@ it, otherwise <code>libx264</code>. If no encoder passes the test, <code>libx264
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Apple VideoToolbox</p>
+</div>
 <p>The VideoToolbox encoders on macOS (<code>h264_videotoolbox</code>,
 <code>hevc_videotoolbox</code>) are not in the list. On a Mac, <code>vexy-vid</code> encodes
 with <code>libx265</code> or <code>libx264</code>.</p>
-</div>
 <h2 id="fallback-when-a-hardware-encode-fails">Fallback when a hardware encode fails<a aria-label="Permanent link" class="headerlink" href="#fallback-when-a-hardware-encode-fails" title="Permanent link">&para;</a></h2>
 <p>If ffmpeg fails while encoding with a hardware encoder, <code>vexy-vid</code> logs the
 error and runs the same job again with <code>libx264</code>:</p>

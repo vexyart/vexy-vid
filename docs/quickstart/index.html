@@ -874,13 +874,13 @@ file next to the input and leaves the input unchanged.</p>
 </ul>
 <h2 id="remove-letterbox-bars">Remove letterbox bars<a aria-label="Permanent link" class="headerlink" href="#remove-letterbox-bars" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run <code>trim</code> with <code>--Letterbox</code>:</p>
+<li>Run <code>trim</code> with <code>--Letterbox</code>:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vexy-vid<span class="w"> </span>trim<span class="w"> </span>--Letterbox<span class="w"> </span>--input<span class="w"> </span>movie.mp4
 </code></pre></div>
-</li>
-<li>
-<p>Read the log. <code>vexy-vid</code> reports what it found and what it will do:</p>
+<ol>
+<li>Read the log. <code>vexy-vid</code> reports what it found and what it will do:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Detecting letterbox bars...
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Detected letterbox crop: 640x352 at (0,64)
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Letterbox detected via FFmpeg: top=64, bottom=64
@@ -890,21 +890,17 @@ file next to the input and leaves the input unchanged.</p>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>Output: movie_trim_llb.mp4
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>Using encoder: libx265 (quality: balanced)
 </code></pre></div>
-</li>
-</ol>
 <p>The result is <code>movie_trim_llb.mp4</code>, 640×352 pixels. The aspect-ratio warning is
 expected here: removing the bars changes the frame shape on purpose.</p>
 <h2 id="crop-to-an-aspect-ratio">Crop to an aspect ratio<a aria-label="Permanent link" class="headerlink" href="#crop-to-an-aspect-ratio" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run <code>crop</code> with a ratio:</p>
+<li>Run <code>crop</code> with a ratio:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vexy-vid<span class="w"> </span>crop<span class="w"> </span>--crop<span class="w"> </span><span class="m">16</span>:9<span class="w"> </span>--input<span class="w"> </span>movie.mp4
 </code></pre></div>
-</li>
-<li>
-<p><code>vexy-vid</code> keeps the full width (640) and computes the height for 16:9
-   (360). It centres the window vertically because <code>--Valign</code> defaults to <code>50</code>.</p>
-</li>
+<ol>
+<li><code>vexy-vid</code> keeps the full width (640) and computes the height for 16:9
+   (360). It centres the window vertically because <code>--Valign</code> defaults to <code>50</code>.</li>
 </ol>
 <p>The result is <code>movie_crop_16-9.mp4</code>, 640×360 pixels.</p>
 <p>To keep the bottom of the frame instead of the middle, set <code>--Valign 100</code>:</p>

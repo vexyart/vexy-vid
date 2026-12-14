@@ -975,10 +975,10 @@ taller than half of the content height (the height after letterbox trims),
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
+</div>
 <p>Detection works best on videos with white or light subtitles burned into
 the picture. For yellow or dark subtitles, or for a known fixed band, pass
 <code>--bottom</code> with an explicit value instead.</p>
-</div>
 <h2 id="the-analysis-cache">The analysis cache<a aria-label="Permanent link" class="headerlink" href="#the-analysis-cache" title="Permanent link">&para;</a></h2>
 <p>Every detection result is stored in a JSON file:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>~/.cache/vidcrop/analysis_cache.json
@@ -986,8 +986,7 @@ the picture. For yellow or dark subtitles, or for a known fixed band, pass
 <p>Each entry is keyed by an MD5 hash of the file path, the file size and the
 modification time, plus the analysis type and sample count. A second
 <code>--Letterbox</code> or <code>--subtitles</code> run on an unchanged file reads the stored value
-and skips the analysis. Log lines such as <code>Using cached letterbox detection
-result</code> (visible with <code>--verbose</code>) show when this happens.</p>
+and skips the analysis. Log lines such as <code>Using cached letterbox detection result</code> (visible with <code>--verbose</code>) show when this happens.</p>
 <p>Editing or re-saving the file changes its size or modification time, so the
 next run analyses it again. To clear all stored results, delete the file:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>rm<span class="w"> </span>~/.cache/vidcrop/analysis_cache.json
