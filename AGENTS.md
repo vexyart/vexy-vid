@@ -25,10 +25,10 @@ src/vexy_vid/
 ### Data flow
 
 1. CLI (`cli.py`) dispatches to `crop()` or `trim()` via python-fire
-2. Command functions parse args, call detection if needed (`analysis.py`)
-3. Build ffmpeg filter string (crop, optional scale)
-4. `encoder.py` finds best encoder (hardware → software fallback)
-5. ffmpeg-python executes the encoding
+1. Command functions parse args, call detection if needed (`analysis.py`)
+1. Build ffmpeg filter string (crop, optional scale)
+1. `encoder.py` finds best encoder (hardware → software fallback)
+1. ffmpeg-python executes the encoding
 
 ### Key dependencies
 

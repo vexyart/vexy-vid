@@ -20,16 +20,16 @@ vexy-vid trim --Letterbox --input movie.mp4
 For a 640×480 clip with 64-pixel black bars at the top and bottom, this command:
 
 1. Runs ffmpeg's `cropdetect` filter over the first 60 seconds.
-2. Reads the detected content area, `640x352` at offset `(0,64)`.
-3. Removes 64 pixels from the top and 64 pixels from the bottom.
-4. Writes `movie_trim_llb.mp4`, a 640×352 video.
+1. Reads the detected content area, `640x352` at offset `(0,64)`.
+1. Removes 64 pixels from the top and 64 pixels from the bottom.
+1. Writes `movie_trim_llb.mp4`, a 640×352 video.
 
 ## Two commands
 
-| Command | Use it to | Example |
-|---------|-----------|---------|
-| `crop` | Keep a window of a given size and discard the rest | `vexy-vid crop --crop 16:9 --input video.mp4` |
-| `trim` | Remove a number of pixels or a percentage from each edge | `vexy-vid trim --top 100 --bottom 50 --input video.mp4` |
+| Command | Use it to                                                | Example                                                 |
+| ------- | -------------------------------------------------------- | ------------------------------------------------------- |
+| `crop`  | Keep a window of a given size and discard the rest       | `vexy-vid crop --crop 16:9 --input video.mp4`           |
+| `trim`  | Remove a number of pixels or a percentage from each edge | `vexy-vid trim --top 100 --bottom 50 --input video.mp4` |
 
 Both commands accept `--scale` to resize the result in the same pass, and
 `--quality` to choose between fast and high-quality encoding.

@@ -30,12 +30,12 @@ If `cropdetect` reports nothing usable, `vexy-vid` samples 10 frames spread
 evenly across the whole video and analyses each one:
 
 1. The frame is decoded with PyAV and downscaled to 640 pixels wide.
-2. It is converted to greyscale.
-3. The mean brightness of every row is computed.
-4. Rows are scanned from the top edge downward, through the top third of the
+1. It is converted to greyscale.
+1. The mean brightness of every row is computed.
+1. Rows are scanned from the top edge downward, through the top third of the
    frame, until a row's mean brightness is above 30 (on a 0–255 scale). The
    rows before it are the top bar.
-5. The same scan runs from the bottom edge upward through the bottom third.
+1. The same scan runs from the bottom edge upward through the bottom third.
 
 The median top and bottom values across all sampled frames are scaled back to
 the original resolution and used as the trims. If no frame can be analysed, or
@@ -50,14 +50,14 @@ a letterbox trim.
 start and end where titles and credits often appear. For each frame:
 
 1. The frame is downscaled to 640 pixels wide.
-2. Only the bottom 30 % of the frame is kept.
-3. Pixels brighter than 200 become white; all others become black.
-4. The white areas are dilated with a 20×3 rectangle, twice, so that the
+1. Only the bottom 30 % of the frame is kept.
+1. Pixels brighter than 200 become white; all others become black.
+1. The white areas are dilated with a 20×3 rectangle, twice, so that the
    letters of one line merge into one shape.
-5. Each shape's bounding box is tested. A shape counts as subtitle text if it
+1. Each shape's bounding box is tested. A shape counts as subtitle text if it
    is wider than 10 % of the frame, taller than 10 pixels, and less than half
    the height of the bottom region.
-6. The top edge of the highest qualifying shape is recorded.
+1. The top edge of the highest qualifying shape is recorded.
 
 The highest top edge across all frames is scaled to the original resolution.
 The bottom trim is the distance from that edge to the bottom of the frame, plus
@@ -82,9 +82,9 @@ Subtitle trim adjusted to <N>px to preserve content
 ```
 
 !!! tip
-    Detection works best on videos with white or light subtitles burned into
-    the picture. For yellow or dark subtitles, or for a known fixed band, pass
-    `--bottom` with an explicit value instead.
+Detection works best on videos with white or light subtitles burned into
+the picture. For yellow or dark subtitles, or for a known fixed band, pass
+`--bottom` with an explicit value instead.
 
 ## The analysis cache
 
@@ -97,8 +97,7 @@ Every detection result is stored in a JSON file:
 Each entry is keyed by an MD5 hash of the file path, the file size and the
 modification time, plus the analysis type and sample count. A second
 `--Letterbox` or `--subtitles` run on an unchanged file reads the stored value
-and skips the analysis. Log lines such as `Using cached letterbox detection
-result` (visible with `--verbose`) show when this happens.
+and skips the analysis. Log lines such as `Using cached letterbox detection result` (visible with `--verbose`) show when this happens.
 
 Editing or re-saving the file changes its size or modification time, so the
 next run analyses it again. To clear all stored results, delete the file:
@@ -112,12 +111,12 @@ rm ~/.cache/vidcrop/analysis_cache.json
 The thresholds live in `src/vexy_vid/constants.py`. They are not exposed as
 command-line flags.
 
-| Constant | Value | Used for |
-|----------|-------|----------|
-| `BLACK_THRESHOLD` | `30` | Row brightness below which a row counts as black |
-| `SUBTITLE_BRIGHTNESS_THRESHOLD` | `200` | Pixel brightness above which a pixel counts as text |
-| `MORPH_KERNEL_WIDTH` / `MORPH_KERNEL_HEIGHT` | `20` / `3` | Dilation rectangle that joins letters |
-| `MIN_SUBTITLE_WIDTH_RATIO` | `0.1` | Minimum text-shape width, as a fraction of the frame width |
-| `MAX_SUBTITLE_HEIGHT_RATIO` | `0.5` | Maximum text-shape height, as a fraction of the bottom region |
-| `ANALYSIS_FRAME_WIDTH` | `640` | Width that frames are downscaled to before analysis |
-| `CACHE_DIR` | `~/.cache/vidcrop` | Location of the analysis cache |
+| Constant                                     | Value              | Used for                                                      |
+| -------------------------------------------- | ------------------ | ------------------------------------------------------------- |
+| `BLACK_THRESHOLD`                            | `30`               | Row brightness below which a row counts as black              |
+| `SUBTITLE_BRIGHTNESS_THRESHOLD`              | `200`              | Pixel brightness above which a pixel counts as text           |
+| `MORPH_KERNEL_WIDTH` / `MORPH_KERNEL_HEIGHT` | `20` / `3`         | Dilation rectangle that joins letters                         |
+| `MIN_SUBTITLE_WIDTH_RATIO`                   | `0.1`              | Minimum text-shape width, as a fraction of the frame width    |
+| `MAX_SUBTITLE_HEIGHT_RATIO`                  | `0.5`              | Maximum text-shape height, as a fraction of the bottom region |
+| `ANALYSIS_FRAME_WIDTH`                       | `640`              | Width that frames are downscaled to before analysis           |
+| `CACHE_DIR`                                  | `~/.cache/vidcrop` | Location of the analysis cache                                |

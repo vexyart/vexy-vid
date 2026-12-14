@@ -13,14 +13,14 @@ rest of the process.
 
 Hardware encoders are tested in this priority order:
 
-| Priority | Encoder | Backend |
-|----------|---------|---------|
-| 1 | `hevc_nvenc` | NVIDIA NVENC (H.265) |
-| 2 | `h264_nvenc` | NVIDIA NVENC (H.264) |
-| 3 | `hevc_qsv` | Intel Quick Sync (H.265) |
-| 4 | `h264_qsv` | Intel Quick Sync (H.264) |
-| 5 | `hevc_amf` | AMD AMF (H.265) |
-| 6 | `h264_amf` | AMD AMF (H.264) |
+| Priority | Encoder      | Backend                  |
+| -------- | ------------ | ------------------------ |
+| 1        | `hevc_nvenc` | NVIDIA NVENC (H.265)     |
+| 2        | `h264_nvenc` | NVIDIA NVENC (H.264)     |
+| 3        | `hevc_qsv`   | Intel Quick Sync (H.265) |
+| 4        | `h264_qsv`   | Intel Quick Sync (H.264) |
+| 5        | `hevc_amf`   | AMD AMF (H.265)          |
+| 6        | `h264_amf`   | AMD AMF (H.264)          |
 
 Then the software encoders: `libx265`, then `libx264`.
 
@@ -36,9 +36,9 @@ Using encoder: libx265 (quality: balanced)
 ```
 
 !!! note "Apple VideoToolbox"
-    The VideoToolbox encoders on macOS (`h264_videotoolbox`,
-    `hevc_videotoolbox`) are not in the list. On a Mac, `vexy-vid` encodes
-    with `libx265` or `libx264`.
+The VideoToolbox encoders on macOS (`h264_videotoolbox`,
+`hevc_videotoolbox`) are not in the list. On a Mac, `vexy-vid` encodes
+with `libx265` or `libx264`.
 
 ## Fallback when a hardware encode fails
 
@@ -58,12 +58,12 @@ software encoder, the error is raised and the command exits with status 1.
 `--quality` takes `0`, `1` or `2`. Each level maps to settings for each
 encoder family:
 
-| Encoder | `0` fast | `1` balanced (default) | `2` quality |
-|---------|----------|------------------------|-------------|
-| `hevc_nvenc`, `h264_nvenc` | `preset=p1 tune=ll` | `preset=p4 cq=20` | `preset=p7 cq=18` |
-| `hevc_qsv`, `h264_qsv` | `preset=veryfast global_quality=22` | `preset=medium global_quality=20` | `preset=slow global_quality=18` |
-| `hevc_amf`, `h264_amf` | `quality=speed rc=cqp qp_i=22` | `quality=balanced rc=cqp qp_i=20` | `quality=quality rc=cqp qp_i=18` |
-| `libx265`, `libx264` | `preset=faster crf=22` | `preset=medium crf=20` | `preset=slow crf=18` |
+| Encoder                    | `0` fast                            | `1` balanced (default)            | `2` quality                      |
+| -------------------------- | ----------------------------------- | --------------------------------- | -------------------------------- |
+| `hevc_nvenc`, `h264_nvenc` | `preset=p1 tune=ll`                 | `preset=p4 cq=20`                 | `preset=p7 cq=18`                |
+| `hevc_qsv`, `h264_qsv`     | `preset=veryfast global_quality=22` | `preset=medium global_quality=20` | `preset=slow global_quality=18`  |
+| `hevc_amf`, `h264_amf`     | `quality=speed rc=cqp qp_i=22`      | `quality=balanced rc=cqp qp_i=20` | `quality=quality rc=cqp qp_i=18` |
+| `libx265`, `libx264`       | `preset=faster crf=22`              | `preset=medium crf=20`            | `preset=slow crf=18`             |
 
 Lower `crf`, `cq`, `global_quality` and `qp_i` values mean higher quality and
 larger files.

@@ -18,8 +18,8 @@ ffmpeg._run.Error: ffprobe error (see stderr output for detail)
 This error means `ffprobe` could not read the input. Check that:
 
 1. The path passed to `--input` exists and is spelled correctly.
-2. The file is a video that ffmpeg can open: `ffprobe movie.mp4`.
-3. `ffprobe` is on your `PATH`: `ffprobe -version`.
+1. The file is a video that ffmpeg can open: `ffprobe movie.mp4`.
+1. `ffprobe` is on your `PATH`: `ffprobe -version`.
 
 If `ffprobe` itself is missing, the error is `FileNotFoundError` instead.
 Install ffmpeg as described in [Installation](installation.md).

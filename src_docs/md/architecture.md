@@ -28,17 +28,17 @@ encoder.process_video_with_hardware_encoding()
 
 ## Modules
 
-| Module | Contents |
-|--------|----------|
-| `cli.py` | `main()`, the console entry point. Configures `loguru` and exposes `crop` and `trim` through Fire. |
-| `crop.py` | `crop()`: computes the window size and offset and builds `crop=W:H:X:Y`, optionally followed by `scale=W:H`. |
-| `trim.py` | `trim()`: runs detection, combines detected and manual trims, validates the result and builds the filter. |
-| `utils.py` | `parse_size()`, `parse_dimension()`, `get_video_info()`, `get_input_path()`, `generate_output_path()`, `validate_crop_parameters()` and the `VideoAnalysisCache` class. |
-| `analysis.py` | `detect_letterbox_ffmpeg()`, `detect_letterbox_opencv_parallel()`, `detect_subtitles_morphological_parallel()`, `detect_subtitles_brightness_fast()`, and the Numba-compiled pixel loops. |
-| `frames.py` | `extract_frame_fast()`: decodes one frame with PyAV, with an ffmpeg command-line fallback. |
-| `pipeline.py` | `VideoProcessingPipeline` (a reader thread and up to four worker threads) and `FrameBufferPool`. |
-| `encoder.py` | `HardwareEncoderDetector` and `process_video_with_hardware_encoding()`. |
-| `constants.py` | Detection thresholds, pool and queue sizes, and the encoder priority lists. |
+| Module         | Contents                                                                                                                                                                                  |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cli.py`       | `main()`, the console entry point. Configures `loguru` and exposes `crop` and `trim` through Fire.                                                                                        |
+| `crop.py`      | `crop()`: computes the window size and offset and builds `crop=W:H:X:Y`, optionally followed by `scale=W:H`.                                                                              |
+| `trim.py`      | `trim()`: runs detection, combines detected and manual trims, validates the result and builds the filter.                                                                                 |
+| `utils.py`     | `parse_size()`, `parse_dimension()`, `get_video_info()`, `get_input_path()`, `generate_output_path()`, `validate_crop_parameters()` and the `VideoAnalysisCache` class.                   |
+| `analysis.py`  | `detect_letterbox_ffmpeg()`, `detect_letterbox_opencv_parallel()`, `detect_subtitles_morphological_parallel()`, `detect_subtitles_brightness_fast()`, and the Numba-compiled pixel loops. |
+| `frames.py`    | `extract_frame_fast()`: decodes one frame with PyAV, with an ffmpeg command-line fallback.                                                                                                |
+| `pipeline.py`  | `VideoProcessingPipeline` (a reader thread and up to four worker threads) and `FrameBufferPool`.                                                                                          |
+| `encoder.py`   | `HardwareEncoderDetector` and `process_video_with_hardware_encoding()`.                                                                                                                   |
+| `constants.py` | Detection thresholds, pool and queue sizes, and the encoder priority lists.                                                                                                               |
 
 ## Frame analysis pipeline
 
@@ -47,12 +47,12 @@ The OpenCV letterbox fallback and the subtitle shape analysis use
 
 1. A reader thread calls `extract_frame_fast()` for each requested frame index
    and puts `(index, frame)` pairs on an input queue.
-2. Up to four worker threads take frames from the queue, run the analysis
+1. Up to four worker threads take frames from the queue, run the analysis
    function on each, and put `(index, result)` pairs on an output queue.
-3. When the reader finishes, it puts one `None` sentinel on the input queue.
+1. When the reader finishes, it puts one `None` sentinel on the input queue.
    Each worker that receives it puts it back before exiting, so every worker
    sees it.
-4. The collector gathers results until every worker has signalled the end, then
+1. The collector gathers results until every worker has signalled the end, then
    returns the results in the original frame order. Frames that failed give
    `None`.
 

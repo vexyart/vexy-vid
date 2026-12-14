@@ -13,22 +13,22 @@ file next to the input and leaves the input unchanged.
 
 1. Run `trim` with `--Letterbox`:
 
-    ```bash
-    vexy-vid trim --Letterbox --input movie.mp4
-    ```
+   ```bash
+   vexy-vid trim --Letterbox --input movie.mp4
+   ```
 
-2. Read the log. `vexy-vid` reports what it found and what it will do:
+1. Read the log. `vexy-vid` reports what it found and what it will do:
 
-    ```text
-    Detecting letterbox bars...
-    Detected letterbox crop: 640x352 at (0,64)
-    Letterbox detected via FFmpeg: top=64, bottom=64
-    Crop would significantly change aspect ratio: 1.33 -> 1.82
-    Trimming: top=64, right=0, bottom=64, left=0
-    Result dimensions: 640x352
-    Output: movie_trim_llb.mp4
-    Using encoder: libx265 (quality: balanced)
-    ```
+   ```text
+   Detecting letterbox bars...
+   Detected letterbox crop: 640x352 at (0,64)
+   Letterbox detected via FFmpeg: top=64, bottom=64
+   Crop would significantly change aspect ratio: 1.33 -> 1.82
+   Trimming: top=64, right=0, bottom=64, left=0
+   Result dimensions: 640x352
+   Output: movie_trim_llb.mp4
+   Using encoder: libx265 (quality: balanced)
+   ```
 
 The result is `movie_trim_llb.mp4`, 640×352 pixels. The aspect-ratio warning is
 expected here: removing the bars changes the frame shape on purpose.
@@ -37,11 +37,11 @@ expected here: removing the bars changes the frame shape on purpose.
 
 1. Run `crop` with a ratio:
 
-    ```bash
-    vexy-vid crop --crop 16:9 --input movie.mp4
-    ```
+   ```bash
+   vexy-vid crop --crop 16:9 --input movie.mp4
+   ```
 
-2. `vexy-vid` keeps the full width (640) and computes the height for 16:9
+1. `vexy-vid` keeps the full width (640) and computes the height for 16:9
    (360). It centres the window vertically because `--Valign` defaults to `50`.
 
 The result is `movie_crop_16-9.mp4`, 640×360 pixels.

@@ -10,18 +10,18 @@ Prerequisites: Python 3.10 or newer, `uv`, `git` and ffmpeg.
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-vid.git
-    cd vexy-vid
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-vid.git
+   cd vexy-vid
+   ```
 
-2. Create a virtual environment and install the package with the development
+1. Create a virtual environment and install the package with the development
    extras:
 
-    ```bash
-    uv venv
-    uv pip install -e ".[dev]"
-    ```
+   ```bash
+   uv venv
+   uv pip install -e ".[dev]"
+   ```
 
 ## Run the tests
 

@@ -77,23 +77,23 @@ vexy-vid trim --Letterbox --scale 1920x1080 --input video.mp4
 
 ### Common flags
 
-| Flag | Description |
-|------|-------------|
-| `--input` / `-i` | Input video path (or pipe via stdin) |
-| `--output` / `-o` | Output video path (auto-generated if omitted) |
+| Flag               | Description                                           |
+| ------------------ | ----------------------------------------------------- |
+| `--input` / `-i`   | Input video path (or pipe via stdin)                  |
+| `--output` / `-o`  | Output video path (auto-generated if omitted)         |
 | `--quality` / `-q` | Encoding quality: 0 (fast), 1 (balanced), 2 (quality) |
-| `--verbose` / `-v` | Enable verbose logging |
+| `--verbose` / `-v` | Enable verbose logging                                |
 
 ### Size spec formats (for `--crop` and `--scale`)
 
-| Format | Example | Description |
-|--------|---------|-------------|
-| `WxH` | `1280x720` | Exact pixel dimensions |
-| `W:H` | `16:9` | Aspect ratio |
-| `P%xP%` | `50%x50%` | Percentage of original |
-| `Wx` | `1280x` | Width only (height = 100%) |
-| `xH` | `x720` | Height only (width = 100%) |
-| Mixed | `1280x50%` | Pixels and percentage |
+| Format  | Example    | Description                |
+| ------- | ---------- | -------------------------- |
+| `WxH`   | `1280x720` | Exact pixel dimensions     |
+| `W:H`   | `16:9`     | Aspect ratio               |
+| `P%xP%` | `50%x50%`  | Percentage of original     |
+| `Wx`    | `1280x`    | Width only (height = 100%) |
+| `xH`    | `x720`     | Height only (width = 100%) |
+| Mixed   | `1280x50%` | Pixels and percentage      |
 
 ## Performance
 
